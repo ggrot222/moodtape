@@ -14,12 +14,18 @@
       </Transition>
     </router-view>
   </main>
+
+
+  <ToastNotifications />
 </template>
 
 <script setup lang="ts">
   import AppHeader from '../AppHeader/AppHeader.vue';
+  import { useThemeStore } from '../../app/stores/themeStore.ts';
+  import ToastNotifications from '../Toast/ToastNotifications.vue';
 
 </script>
 
 <style scoped>
+
 </style>

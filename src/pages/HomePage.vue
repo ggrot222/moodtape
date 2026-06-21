@@ -15,43 +15,61 @@
       </p>
     </div>
 
-    <Transition name="fade" mode="out-in">
-        <div class='container'>
-          <div class='container-card'>
-            <div class='card-wrapper'> 
-               <div class='card-overlay'></div>
-                <div class='card-content'>
-                  <div class='card-icon-box'>
-                    <MusicIcon class='card-icon' />
-                  </div>
-                  <h3 class='card-title'>Начните с любимого исполнителя</h3>
-              <p class='card-p'>
-                Находите музыку, нажимайте на воспроизведение и добавляйте треки в дневник, чтобы поставить им оценку и сохранить свои впечатления.
-              </p>
-              <div class='artist-tags'>
-              <button class='artist-button'>Imagine Dragons</button>        
-              </div>
+<Transition name="fade" mode="out-in">
+  <div>
+    <!-- Состояние поиска -->
+    <div v-if="searchActive " class="search-results-wrapper">
+      <SearchResults
+        :tracks="searchResults"
+        :loading="searchLoading"
+        :query="currentQuery"
+        @clear="handleClearSearch"
+      />
+    </div>
+
+    <!-- Остальной контент, если поиска нет -->
+    <div v-else class='container'>
+      <div class='container-card'>
+        <div class='card-wrapper'> 
+          <div class='card-overlay'></div>
+          <div class='card-content'>
+            <div class='card-icon-box'>
+              <MusicIcon class='card-icon' />
             </div>
+            <h3 class='card-title'>Начните с любимого исполнителя</h3>
+            <p class='card-p'>
+              Находите музыку, нажимайте на воспроизведение и добавляйте треки в дневник, чтобы поставить им оценку и сохранить свои впечатления.
+            </p>
+            <div class='artist-name'>
+              <button 
+                v-for='artist in artistTags'
+                :key="artist"
+                @click="handleSearch(artist)"
+                class='artist-button'>{{artist}}</button>   
+                     
             </div>
+          </div>
         </div>
       </div>
-      </Transition>
+    </div>
   </div>
+</Transition>  
+</div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Sparkles as SparklesIcon, Music as MusicIcon } from 'lucide-vue-next';
-import SearchInput from '../features/music-search/components/SearchInput.vue';
+import { searchTracks } from '../features/music-search/api/searchTracks';
+import type { Track } from '@/entities/track/types/track.types.ts';
 import SearchResults from '../features/music-search/components/SearchResults.vue';
-{/* import { searchTracks } from '../features/music-search/api/searchTracks';
-import type { Track } from '../entities/track/types/track.types'; */}
 
-{/* const searchResults = ref<Track[]>([]); */}
+
+const searchResults = ref<Track[]>([]);
 const searchLoading = ref(false);
 const searchActive = ref(false);
 const currentQuery = ref('');
-
+   
 const artistTags = [
   'Linkin Park',
   'The Weeknd',
@@ -60,6 +78,29 @@ const artistTags = [
   'Muse',
   'Billie Eilish'
 ]
+
+
+const handleSearch = async (query: string) =>{
+  if (!query || !query.trim()) return
+
+  searchActive.value = true
+  searchLoading.value = true
+  currentQuery.value = query
+  
+  try {
+    const results = await searchTracks(query);
+    searchResults.value = results;      
+  } catch (error) {
+    console.error('Search failed:', error);
+  } finally {
+    searchLoading.value = false;
+  }
+}
+const handleClearSearch = () => {
+  searchResults.value = [];
+  searchActive.value = false;
+  currentQuery.value = '';
+};
 
 </script>
 
@@ -81,6 +122,7 @@ margin-bottom: 40px;
 max-width: 672px;
 margin-left: auto;
 margin-right: auto;
+
 }
 
 .badge-sparkle{
@@ -89,9 +131,9 @@ margin-right: auto;
   gap: 6px;
   padding: 6px 14px;
   background-color: rgba(92, 33, 237, 0.15);
-  background: 1px solid rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.1);
   margin-bottom: 16px;
-  animation: float-sparkle 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+
 }
 
 @keyframes float-sparkle {
@@ -214,6 +256,36 @@ margin-bottom: 18px;
   max-width: 320px;
   margin-top: 0;
   margin-bottom: 24px;
+}
+
+.artist-name{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.artist-button{
+  background-color: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+&:hover {
+    background-color: #000;
+    border-color: rgba(124, 58, 237, 0.2);
+    color: var(--text-primary);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
 }
 
 </style>
