@@ -34,8 +34,7 @@ export const usePlayerStore = defineStore('player', () => {
       return;
     }
 
-    // Сценарий 2: Кликнули на совершенно другой трек (или первый запуск)
-    stop(); // Сбрасываем старый трек, если он был
+    stop(); 
     currentTrack.value = track;
 
     audioInstance = new Audio(track.previewUrl);

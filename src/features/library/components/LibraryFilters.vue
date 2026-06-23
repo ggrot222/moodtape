@@ -293,7 +293,6 @@ onUnmounted(() => {
   gap: 2px;
   backdrop-filter: blur(8px);
 
-  /* Scrollbar styling */
   &::-webkit-scrollbar {
     width: 6px;
   }

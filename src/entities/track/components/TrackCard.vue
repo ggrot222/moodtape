@@ -147,7 +147,6 @@ const handlePreviewClick = () => {
   }
 }
 
-// Artwork area
 .artwork-wrapper {
   position: relative;
   aspect-ratio: 1 / 1;
