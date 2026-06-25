@@ -148,6 +148,13 @@ defineProps<{
   tracks: Track[];
 }>();
 
+
+defineEmits<{
+  (e: 'details', id: string): void;
+  (e: 'remove', id: string): void;
+}>();
+
+
 const router = useRouter();
 // const playlistsStore = usePlaylistsStore();
 const playerStore = usePlayerStore();

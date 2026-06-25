@@ -36,7 +36,7 @@
         <LibraryTrackList
           :tracks="filteredTracks"
           @details="handleDetails"
-
+          @remove="handleRemove"
         />
       </div>
       
@@ -148,7 +148,9 @@ const handleDetails = (id: string) => {
   router.push(`/track/${id}`);
 };
 
-// 
+const handleRemove = (id: string) => {
+  libraryStore.removeTrack(id);
+};
 
 const resetFilters = () => {
   filters.value.genre = 'All';

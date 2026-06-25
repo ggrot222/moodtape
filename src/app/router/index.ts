@@ -4,6 +4,7 @@ import LibraryPage from '../../pages/LibraryPage.vue';
 import PlaylistsPage from '../../pages/PlaylistsPage.vue';
 import StatsPage from '../../pages/StatsPage.vue';
 import NotFoundPage from '../../pages/NotFoundPage.vue';
+import TrackDetailsPage from '../../pages/TrackDetailsPage.vue';
 
 const routes = [
   {
@@ -20,6 +21,11 @@ const routes = [
     path: '/playlists',
     name: 'Playlists',
     component: PlaylistsPage
+  },
+    {
+    path: '/track/:id',
+    name: 'TrackDetails',
+    component: TrackDetailsPage
   },
    {
     path: '/stats',
