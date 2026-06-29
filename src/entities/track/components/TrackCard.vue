@@ -234,18 +234,6 @@ const handlePreviewClick = () => {
   letter-spacing: 0.05em;
 }
 
-.loading-spinner {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-color: rgba(0, 0, 0, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
 .spinner-ring {
   width: 14px;
