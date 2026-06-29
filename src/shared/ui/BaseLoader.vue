@@ -9,7 +9,6 @@
 </template>
 
 <script setup lang="ts">
-import { withDefaults, defineProps } from 'vue';
 
 interface Props {
   text?: string;

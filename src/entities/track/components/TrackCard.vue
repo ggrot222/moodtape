@@ -113,6 +113,9 @@ const router = useRouter()
 const playerStore = usePlayerStore()
 
 
+const isCurrentlyLoading = computed(() => {
+  return playerStore.isLoading && playerStore.currentTrack?.id === props.track.id;
+});
 
 const isCurrentlyPlaying = computed(() => {
   return playerStore.isPlaying && playerStore.currentTrack?.id === props.track.id;

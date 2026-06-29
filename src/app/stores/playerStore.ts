@@ -5,6 +5,8 @@ import type { Track } from '../../entities/track/types/track.types';
 export const usePlayerStore = defineStore('player', () => {
   const currentTrack = ref<Track | null>(null);
   const isPlaying = ref(false);
+  const isLoading = ref(false);
+
   let audioInstance: HTMLAudioElement | null = null;
 
   // Остановить текущее аудио полностью
@@ -16,6 +18,8 @@ export const usePlayerStore = defineStore('player', () => {
       audioInstance = null;
     }
     isPlaying.value = false;
+    isLoading.value = true;
+
   };
 
   // Основной метод управления воспроизведением
@@ -56,6 +60,7 @@ export const usePlayerStore = defineStore('player', () => {
   return {
     currentTrack,
     isPlaying,
+    isLoading,
     stop,
     toggleTrack,
   };
