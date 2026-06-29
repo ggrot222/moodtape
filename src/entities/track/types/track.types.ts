@@ -1,17 +1,17 @@
 export type TrackMood = 'Focus' | 'Energy' | 'Chill' | 'Sad' | 'Happy';
 
 export interface Track {
-  id: string; // generated ID or external trackId as string
+  id: string; 
   title: string;
   artist: string;
   album: string;
-  durationMs: number; // Duration in milliseconds
+  durationMs: number; 
   genre: string;
   artworkUrl: string;
-  previewUrl: string; // url to audio track preview
-  rating?: number; // 1 to 5 stars
-  mood?: TrackMood; // mood category
-  journalEntry?: string; // personal review notes
-  addedAt?: string; // ISO date string of logging
-  isLogged: boolean; // whether it's cataloged in the diary/library
+  previewUrl: string; 
+  rating?: number;
+  mood?: TrackMood; 
+  journalEntry?: string; 
+  addedAt?: string; 
+  isLogged: boolean; 
 }

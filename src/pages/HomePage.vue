@@ -15,21 +15,19 @@
       </p>
     </div>
 
-        <SearchInput :loading="searchLoading" @search="handleSearch" class="search-input-offset" />
-
-<Transition name="fade" mode="out-in">
-  <div>
-    <!-- Состояние поиска -->
-    <div v-if="searchActive " class="search-results-wrapper">
-      <SearchResults
-        :tracks="searchResults"
-        :loading="searchLoading"
-        :query="currentQuery"
-        @clear="handleClearSearch"
-      />
+    <SearchInput :loading="searchLoading" @search="handleSearch" class="search-input-offset" />
+    
+    <Transition name="fade" mode="out-in">
+    <div>
+      <div v-if="searchActive " class="search-results-wrapper">
+        <SearchResults
+          :tracks="searchResults"
+          :loading="searchLoading"
+          :query="currentQuery"
+          @clear="handleClearSearch"
+        />
     </div>
 
-    <!-- Остальной контент, если поиска нет -->
     <div v-else class='container'>
       <div class='container-card'>
         <div class='card-wrapper'> 
@@ -65,7 +63,7 @@ import { Sparkles as SparklesIcon, Music as MusicIcon } from 'lucide-vue-next';
 import { searchTracks } from '../features/music-search/api/searchTracks';
 import type { Track } from '@/entities/track/types/track.types.ts';
 import SearchResults from '../features/music-search/components/SearchResults.vue';
-import SearchInput from '@/features/music-search/components/SearchInput.vue';
+import SearchInput from '../features/music-search/components/SearchInput.vue';
 
 
 const searchResults = ref<Track[]>([]);
@@ -197,6 +195,11 @@ margin-right: auto;
     font-size: 1rem;
   }
 }
+
+.search-input-offset {
+  margin-bottom: 40px;
+}
+
 .container{
 max-width: 672px;
 margin: 0 auto;
@@ -250,10 +253,6 @@ margin-bottom: 18px;
   color: var(--color-primary);
   margin-top: 0;
   margin-bottom: 6px;
-}
-
-.search-input-offset {
-  margin-bottom: 40px;
 }
 
 .card-p {

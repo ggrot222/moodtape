@@ -1,5 +1,7 @@
 <template>
-stats
+    <div>
+        stats
+    </div>
 </template>
 
 <script setup>

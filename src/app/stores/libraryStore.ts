@@ -9,7 +9,6 @@ const tracks = ref<Track[]>([]);
 const toastStore = useToastStore();
   
 
-
 const loadFromStorage = () => {
     try {
         const saved = localStorage.getItem('moodtape_library');
@@ -51,11 +50,41 @@ const loadFromStorage = () => {
 
 };
 
+const updateTrack = (id: string, updates: Partial<Track>) => {
+  const idx = tracks.value.findIndex(t => t.id === id);
+  
+  if (idx !== -1) {
+    const currentTrack = tracks.value[idx];
+    
+    if (currentTrack) { 
+      tracks.value[idx] = { 
+        ...currentTrack, 
+        ...updates, 
+        id: currentTrack.id 
+      };
+      saveToStorage();
+      toastStore.showToast('Дневник обновлен', 'success');
+    }
+  }
+};
+
+
+  const removeTrack = (id: string) => {
+    const track = tracks.value.find(t => t.id === id);
+    const title = track ? `"${track.title}"` : 'Песня / Track';
+    tracks.value = tracks.value.filter(t => t.id !== id);
+    saveToStorage();
+    toastStore.showToast(`${title} удалена из библиотеки`, 'info');
+  };
+
+
  loadFromStorage()
  return{
     tracks,
     logTrack,
-    getTrackById
+    getTrackById,
+    updateTrack,
+    removeTrack,
  }
 
 });

@@ -1,6 +1,5 @@
 <template>
   <div class="track-card">
-    <!-- Album Artwork with Play Preview overlay -->
     <div class="artwork-wrapper">
       <img
         :src="track.artworkUrl || 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&auto=format&fit=crop&q=80'"
@@ -9,7 +8,6 @@
         class="artwork-image"
       />
       
-      <!-- Overlay Play Button -->
       <div class="overlay-play">
         <button
           @click.stop="handlePreviewClick"
@@ -22,7 +20,6 @@
 
       <!-- Quick duration tag -->
       <div class="duration-badge">
-        {{ formattedDuration }}
       </div>
 
       <!-- Spinner if loading this specific track preview -->
@@ -78,15 +75,12 @@
           </div>
         </div>
 
-        <!-- Personal Review Snippet (if has diary comment) -->
         <p v-if="track.isLogged && track.journalEntry" class="journal-preview">
           "{{ track.journalEntry }}"
         </p>
       </div>
 
-      <!-- Action slots -->
       <div class="card-footer">
-        <!-- Re-use preview button -->
         <button
           @click="handlePreviewClick"
           class="footer-preview-btn"
@@ -96,7 +90,6 @@
           <span>{{ isCurrentlyPlaying ? 'Pauseing' : 'Preview' }}</span>
         </button>
 
-        <!-- Custom Slot for specific pages (Search, Library or Playlist pages) -->
         <slot name="actions" />
       </div>
     </div>
@@ -104,16 +97,30 @@
 </template>
 
 <script setup lang="ts">
-import { PauseIcon, PlayIcon } from 'lucide-vue-next';
+import { PauseIcon, PlayIcon, StarIcon } from 'lucide-vue-next';
 import type { Track } from '../types/track.types';
 import { useRouter } from 'vue-router';
-
+import { usePlayerStore } from '@/app/stores/playerStore';
+import { computed } from 'vue';
+      
 interface Props{
     track: Track;
-    next?: Track[];
+    queue?: Track[];
+
 }
 const props = defineProps<Props>()
 const router = useRouter()
+const playerStore = usePlayerStore()
+
+
+
+const isCurrentlyPlaying = computed(() => {
+  return playerStore.isPlaying && playerStore.currentTrack?.id === props.track.id;
+});
+const handlePreviewClick = () => {
+  playerStore.toggleTrack(props.track);
+};
+
 </script>
 
 <style scoped lang="scss">
@@ -140,7 +147,6 @@ const router = useRouter()
   }
 }
 
-// Artwork area
 .artwork-wrapper {
   position: relative;
   aspect-ratio: 1 / 1;
@@ -252,7 +258,6 @@ const router = useRouter()
   to { transform: rotate(360deg); }
 }
 
-// Metadata info
 .track-info {
   flex: 1;
   display: flex;
@@ -334,7 +339,6 @@ const router = useRouter()
   text-overflow: ellipsis;
 }
 
-// Diary rating/mood row
 .diary-badge-row {
   display: flex;
   align-items: center;
@@ -402,7 +406,6 @@ const router = useRouter()
   }
 }
 
-// Journal block
 .journal-preview {
   font-size: 11px;
   color: var(--text-secondary);
@@ -420,7 +423,6 @@ const router = useRouter()
   text-overflow: ellipsis;
 }
 
-// Card footer actions
 .card-footer {
   margin-top: auto;
   padding-top: 12px;

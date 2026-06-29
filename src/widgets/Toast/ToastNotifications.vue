@@ -142,7 +142,6 @@ const toastStore = useToastStore();
   height: 14px;
 }
 
-/* Transitions */
 .toast-enter-active,
 .toast-leave-active {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);

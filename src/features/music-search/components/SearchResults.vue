@@ -1,6 +1,5 @@
 <template>
   <div class="search-results-section">
-    <!-- Headers -->
     <div class="results-header">
       <div class="results-meta">
         <h3 class="results-title">Результаты поиска</h3>
@@ -15,12 +14,10 @@
       </button>
     </div>
 
-    <!-- Loading state -->
     <div v-if="loading" class="loader-wrapper">
       <BaseLoader text="Ищем треки в музыкальном реестре..." />
     </div>
 
-    <!-- Empty state -->
     <div v-else-if="!tracks.length" class="empty-wrapper">
       <BaseEmptyState
         title="Ничего не найдено"
@@ -34,7 +31,6 @@
       </BaseEmptyState>
     </div>
 
-    <!-- Tracks bento grid -->
     <div v-else class="tracks-grid">
       <TrackCard
         v-for="track in localStateTracks"
@@ -43,24 +39,21 @@
         :queue="localStateTracks"
       >
         <template #actions>
-          <!-- Logged - View Diary -->
           <button
             v-if="isAlreadyLogged(track.id)"
             @click="navigateToDiary(track.id)"
             class="diary-tag-btn"
           >
             <span>Дневник</span>
-            <ChevronRightIcon class="chevron-icon" />
           </button>
           
-          <!-- Not Logged - Add to diary -->
           <button
             v-else
             @click="handleAddToDiary(track)"
             class="add-diary-btn"
           >
             <PlusIcon class="plus-icon" />
-            <span>+ Дневник</span>
+            <span>Дневник</span>
           </button>
         </template>
       </TrackCard>
@@ -92,7 +85,6 @@ defineEmits<{
 const router = useRouter();
 const libraryStore = useLibraryStore();
 
-// Safely match raw search results with what's loaded inside local store
 const getTrackWithLocalState = (track: Track) => {
   const localMatch = libraryStore.tracks.find(t => t.id === track.id);
   if (localMatch) {
@@ -110,12 +102,11 @@ const isAlreadyLogged = (trackId: string) => {
 };
 
 const handleAddToDiary = (track: Track) => {
-  // Add element to diary with default values
   libraryStore.logTrack({
     ...track,
-    rating: 5, // default star
-    mood: 'Focus', // default mood
-    journalEntry: '' // default comment
+    rating: 5, 
+    mood: 'Focus', 
+    journalEntry: '' 
   });
 };
 
@@ -200,7 +191,6 @@ const navigateToDiary = (trackId: string) => {
   }
 }
 
-// Action slot button stylings
 .diary-tag-btn {
   background-color: rgba(6, 78, 59, 0.2);
   color: #34d399;
