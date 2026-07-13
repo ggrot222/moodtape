@@ -7,7 +7,7 @@
       <input
         type="text"
         v-model="searchQuery"
-        placeholder="Поиск артиста, трека, альбома... (например, Linkin Park)"
+        :placeholder="i18nStore.t('home.searchPlaceholder')"
         class="search-field"
       />
     </div>
@@ -18,7 +18,7 @@
       class="search-submit-btn"
     >
       <span v-if="loading" class="spinner-indicator"></span>
-      <span>Поиск</span>
+      <span>{{ loading ? i18nStore.t('home.searching') : i18nStore.t('home.searchBtn') }}</span>
     </button>
   </form>
 </template>
@@ -26,6 +26,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Search as SearchIcon } from 'lucide-vue-next';
+import { useI18nStore } from '../../../app/stores/i18nStore';
 
 interface Props {
   loading?: boolean;
@@ -36,6 +37,7 @@ const emit = defineEmits<{
   (e: 'search', query: string): void;
 }>();
 
+const i18nStore = useI18nStore();
 const searchQuery = ref('');
 
 const handleSubmit = () => {

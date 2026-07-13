@@ -1,60 +1,59 @@
 <template>
-  <div class='home-page'>
-    <div class='hero-header'>
-      <div class='badge-sparkle'>
-        <SparklesIcon class='sparkle-icon' />
-        <span class='badge-span'>Ваш Музыкальный Дневник</span>
+  <div class="home-page">
+    <div class="hero-header">
+      <div class="badge-sparkle">
+        <SparklesIcon class="sparkle-icon" />
+        <span class="badge-span">{{ i18nStore.t('home.badge') }}</span>
       </div>
-     <h1 class="hero-title">
-        Создайте свой <span class="title-gradient-music">музыкальный</span>
-        <span class="title-gradient-diary">дневник</span>
-      </h1>
 
-      <p class='hero-p'>
-        Ищите любимые песни, слушайте их полностью, добавляйте в личную медиатеку с оценками, настроениями и текстовыми отзывами, а также создавайте уникальные плейлисты.
+      <h1 class="hero-title">
+        {{ i18nStore.t('home.title1') }} <span class="title-gradient-music">{{ i18nStore.t('home.title2') }}</span>
+        <span class="title-gradient-diary">{{ i18nStore.t('home.title3') }}</span>
+      </h1>
+      
+      <p class="hero-p">
+        {{ i18nStore.t('home.desc') }}
       </p>
     </div>
 
     <SearchInput :loading="searchLoading" @search="handleSearch" class="search-input-offset" />
-    
+
     <Transition name="fade" mode="out-in">
-    <div>
-      <div v-if="searchActive " class="search-results-wrapper">
+      <div v-if="searchActive" class="search-results-wrapper">
         <SearchResults
           :tracks="searchResults"
           :loading="searchLoading"
           :query="currentQuery"
           @clear="handleClearSearch"
         />
-    </div>
-
-    <div v-else class='container'>
-      <div class='container-card'>
-        <div class='card-wrapper'> 
-          <div class='card-overlay'></div>
-          <div class='card-content'>
-            <div class='card-icon-box'>
-              <MusicIcon class='card-icon' />
+      </div>
+            <div v-else class="container">
+        <div class="container-card">
+          <div class="card-overlay"></div>
+          
+          <div class="card-content">
+            <div class="card-icon-box">
+              <MusicIcon class="card-icon" />
             </div>
-            <h3 class='card-title'>Начните с любимого исполнителя</h3>
-            <p class='card-p'>
-              Находите музыку, нажимайте на воспроизведение и добавляйте треки в дневник, чтобы поставить им оценку и сохранить свои впечатления.
-            </p>
-            <div class='artist-name'>
-              <button 
-                v-for='artist in artistTags'
+            <h3 class="card-title">{{ i18nStore.t('home.welcomeTitle') }}</h3>
+            <p class="card-p">
+              {{ i18nStore.t('home.welcomeDesc') }}
+            </p>  
+            <div class="artist-name">
+              <button
+                v-for="artist in artistTags"
                 :key="artist"
                 @click="handleSearch(artist)"
-                class='artist-button'>{{artist}}</button>   
-                     
+                class="artist-button"
+              >
+                {{ artist }}
+              </button>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </Transition>
   </div>
-</Transition>  
-</div>
 </template>
 
 <script setup lang="ts">
@@ -64,8 +63,9 @@ import { searchTracks } from '../features/music-search/api/searchTracks';
 import type { Track } from '@/entities/track/types/track.types.ts';
 import SearchResults from '../features/music-search/components/SearchResults.vue';
 import SearchInput from '../features/music-search/components/SearchInput.vue';
+import { useI18nStore } from '../app/stores/i18nStore';
 
-
+const i18nStore = useI18nStore();
 const searchResults = ref<Track[]>([]);
 const searchLoading = ref(false);
 const searchActive = ref(false);

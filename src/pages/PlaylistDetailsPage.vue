@@ -5,7 +5,7 @@
       class="back-btn"
     >
       <ArrowLeftIcon class="back-icon" />
-      <span>Назад к плейлистам</span>
+      <span>{{ i18nStore.t('playlist.backBtn') }}</span>
     </button>
     <div
       v-if="playlist"
@@ -21,12 +21,12 @@
         <div class="text-meta-block">
           <h2 class="playlist-title">{{ playlist.name }}</h2>
           <p class="playlist-desc">
-            {{ playlist.description || 'Пользовательский плейлист без описания.' }}
+            {{ playlist.description || i18nStore.t('playlist.defaultDescription') }}
           </p>
           <div class="playlist-badges-row">
-            <span>Создан {{ formattedDate }}</span>
+            <span>{{ i18nStore.t('playlist.createdLabel') }} {{ formattedDate }}</span>
             <span class="bullet-dot">&bull;</span>
-            <span class="tracks-count-highlight">Треков: {{ playlistTrackCount }}</span>
+            <span class="tracks-count-highlight">{{ i18nStore.t('playlists.playlistCount').replace('{count}', String(playlistTrackCount)) }}</span>
           </div>
         </div>
       </div>
@@ -35,14 +35,14 @@
         @click="deletePlaylist"
         class="btn-delete-list"
       >
-        Удалить подборку
+        {{ i18nStore.t('playlist.deleteBtn') }}
       </button>
     </div>
 
     <div v-if="playlist">
       <div v-if="playlistTracks.length" class="playlist-tracks-stack">
         <div class="tracks-stack-title">
-          Список треков плейлиста
+          {{ i18nStore.t('playlist.allTracks') }}
         </div>
 
         <div
@@ -89,13 +89,13 @@
               @click="handleNavigateToTrack(track.id)"
               class="btn-diary-redirect"
             >
-              Дневник
+              {{ i18nStore.t('search.diary') }}
             </button>
 
             <button
               @click="removeTrack(track.id)"
               class="btn-remove-track"
-              title="Удалить из плейлиста"
+              :title="i18nStore.t('playlist.removeTrack')"
             >
               <TrashIcon class="trash-svg-details" />
             </button>
@@ -105,8 +105,8 @@
 
       <div v-else class="empty-state-container">
         <BaseEmptyState
-          title="Этот плейлист пуст"
-          description="Вернитесь в Вашу Библиотеку, нажмите «В плейлист» у любого трека и добавьте его в эту подборку."
+          :title="i18nStore.t('playlist.emptyTitle')"
+          :description="i18nStore.t('playlist.emptyDesc')"
         >
           <template #icon>
             <FolderOpenIcon class="folder-empty-icon" />
@@ -117,7 +117,7 @@
               @click="navigateToLibrary"
               class="btn-go-library"
             >
-              Перейти в библиотеку
+              {{ i18nStore.t('playlist.toLibraryBtn') }}
             </button>
           </template>
         </BaseEmptyState>
@@ -158,12 +158,14 @@ import {
   Pause as PauseIcon,
   Trash2 as TrashIcon
 } from 'lucide-vue-next';
+import { useI18nStore } from '@/app/stores/i18nStore.ts';
 
 const route = useRoute();
 const router = useRouter();
 const playlistsStore = usePlaylistsStore();
 const libraryStore = useLibraryStore();
 const playerStore = usePlayerStore();
+const i18nStore = useI18nStore();
 
 const playlistId = computed(() => route.params.id as string);
 

@@ -14,16 +14,16 @@
         {{ playlist.name }}
       </h4>
       <p class="playlist-desc">
-        {{ playlist.description || 'Описание отсутствует.' }}
+        {{ playlist.description || i18nStore.t('playlist.defaultDescription') }}
       </p>
       
       <div class="playlist-footer">
         <span class="playlist-date">
-          Создан {{ formattedDate }}
+          {{ i18nStore.t('playlist.createdLabel') }} {{ formattedDate }}
         </span>
         
         <span class="explore-badge">
-          <span>Открыть</span>
+          <span>{{ i18nStore.t('playlist.open') }}</span>
           <ChevronRightIcon class="chevron-right-svg" />
         </span>
       </div>
@@ -31,7 +31,7 @@
     <button
       @click.stop="$emit('delete', playlist.id)"
       class="btn-delete-playlist"
-      title="Удалить подборку"
+      :title="i18nStore.t('playlist.delete')"
     >
       <TrashIcon class="trash-icon" />
     </button>
@@ -42,6 +42,7 @@
 import { computed } from 'vue';
 import { MusicIcon, ChevronRightIcon, TrashIcon } from 'lucide-vue-next';
 import type { Playlist } from '../../../entities/playlist/types/playlist.types.ts';
+import { useI18nStore } from '../../../app/stores/i18nStore';
 
 
 const props = defineProps<{
@@ -54,10 +55,13 @@ defineEmits<{
   (e: 'delete', id: string): void;
 }>();
 
+const i18nStore = useI18nStore();
+
 const formattedDate = computed(() => {
-  if (!props.playlist.createdAt) return 'недавно';
+  if (!props.playlist.createdAt) return i18nStore.t('playlist.recently');
   const d = new Date(props.playlist.createdAt);
-  return d.toLocaleDateString('ru-RU', { month: 'short', day: 'numeric', year: 'numeric' });
+  const localeCode = i18nStore.currentLocale === 'ru' ? 'ru-RU' : 'en-US';
+  return d.toLocaleDateString(localeCode, { month: 'short', day: 'numeric', year: 'numeric' });
 });
 
 </script>

@@ -2,7 +2,7 @@
   <div class="filter-row">
     <div class="filter-col">
       <label class="filter-label">
-        Жанр
+      {{ i18nStore.t('library.filterGenre') }}
       </label>
       <div class="select-wrapper" ref="genreWrapper">
         <button
@@ -23,7 +23,7 @@
               class="dropdown-option"
               :class="{ 'selected': filters.genre === 'All' }"
             >
-              Все жанры
+              {{ i18nStore.t('library.allGenres') }}
             </button>
             <button
               v-for="genre in uniqueGenres"
@@ -42,7 +42,7 @@
 
     <div class="filter-col">
       <label class="filter-label">
-        Настроение
+        {{ i18nStore.t('library.filterMood') }}
       </label>
       <div class="select-wrapper" ref="moodWrapper">
         <button
@@ -74,7 +74,7 @@
 
     <div class="filter-col">
       <label class="filter-label">
-        Сортировка
+        {{ i18nStore.t('library.sortBy') }}
       </label>
       <div class="select-wrapper" ref="sortByWrapper">
         <button
@@ -109,6 +109,10 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { ChevronDown as ChevronDownIcon } from 'lucide-vue-next';
+import { useI18nStore } from '@/app/stores/i18nStore';
+
+
+const i18nStore = useI18nStore();
 
 interface Filters {
   genre: string;
@@ -134,35 +138,36 @@ const genreWrapper = ref<HTMLElement | null>(null);
 const moodWrapper = ref<HTMLElement | null>(null);
 const sortByWrapper = ref<HTMLElement | null>(null);
 
-const moodOptions = [
-  { value: 'All', label: 'Все настроения' },
-  { value: 'Focus', label: '💜 Фокус' },
-  { value: 'Energy', label: '⚡ Энергия' },
-  { value: 'Chill', label: '🌊 Чилл' },
-  { value: 'Sad', label: '🌧️ Грусть' },
-  { value: 'Happy', label: '😊 Радость' }
-];
+const moodOptions = computed(() => [
+  { value: 'All', label: i18nStore.t('library.allMoods') },
+  { value: 'Focus', label: i18nStore.t('mood.Focus') },
+  { value: 'Energy', label: i18nStore.t('mood.Energy') },
+  { value: 'Chill', label: i18nStore.t('mood.Chill') },
+  { value: 'Sad', label: i18nStore.t('mood.Sad') },
+  { value: 'Happy', label: i18nStore.t('mood.Happy') }
+]);
 
-const sortByOptions = [
-  { value: 'newest', label: 'По дате (сначала новые)' },
-  { value: 'oldest', label: 'По дате (сначала старые)' },
-  { value: 'rating', label: 'По рейтингу (по убыванию)' },
-  { value: 'duration', label: 'По длительности (по убыванию)' }
-];
+const sortByOptions = computed(() => [
+  { value: 'newest', label: i18nStore.t('library.sortNewest') },
+  { value: 'oldest', label: i18nStore.t('library.sortOldest') },
+  { value: 'rating', label: i18nStore.t('library.sortRating') },
+  { value: 'duration', label: i18nStore.t('library.sortDuration') }
+]);
 
 const currentGenreLabel = computed(() => {
-  return filters.value.genre === 'All' ? 'Все жанры' : filters.value.genre;
+  return filters.value.genre === 'All' ? i18nStore.t('library.allGenres') : filters.value.genre;
 });
 
 const currentMoodLabel = computed(() => {
-  const match = moodOptions.find(o => o.value === filters.value.mood);
-  return match ? match.label : 'Все настроения';
+  const match = moodOptions.value.find(o => o.value === filters.value.mood);
+  return match ? match.label : i18nStore.t('library.allMoods');
 });
 
 const currentSortByLabel = computed(() => {
-  const match = sortByOptions.find(o => o.value === filters.value.sortBy);
-  return match ? match.label : 'Сортировка';
+  const match = sortByOptions.value.find(o => o.value === filters.value.sortBy);
+  return match ? match.label : i18nStore.t('library.sortBy');
 });
+
 
 const toggleDropdown = (key: string) => {
   if (openDropdown.value === key) {

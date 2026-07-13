@@ -56,7 +56,7 @@
             "{{ track.journalEntry }}"
           </p>
           <p v-else class="no-journal-fallback">
-            Отзывов еще нет...
+           {{ i18nStore.t('library.noReviews') }}
           </p>
         </div>
         </div>
@@ -132,6 +132,7 @@
 <script setup lang="ts">
 import { usePlayerStore } from '@/app/stores/playerStore';
 import { usePlaylistsStore } from '@/app/stores/playlistsStore';
+import { useI18nStore } from '@/app/stores/i18nStore';
 import type { Track } from '@/entities/track/types/track.types';
 import { formatTrackDuration } from '@/shared/utils/formatTrackDuration';
 import {
@@ -158,6 +159,8 @@ defineEmits<{
 const router = useRouter();
 const playlistsStore = usePlaylistsStore();
 const playerStore = usePlayerStore();
+const i18nStore = useI18nStore();
+
 
 const formatMood = (mood: string) => {
   const map: Record<string, string> = {

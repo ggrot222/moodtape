@@ -1,9 +1,9 @@
 <template>
   <div class="playlists-page">
     <div class="playlists-header">
-      <h2 class="playlists-title">Плейлисты</h2>
+      <h2 class="playlists-title">{{ i18nStore.t('playlists.title') }}</h2>
       <p class="playlists-subtitle">
-        Организуйте свои оцененные треки в коллекции по настроению.
+        {{ i18nStore.t('playlists.subtitle') }}
       </p>
     </div>
     <div class="playlists-grid">
@@ -13,7 +13,7 @@
       <div class="display-col">
         <div v-if="playlistsStore.playlists.length">
           <div class="display-header">
-            Пользовательские коллекции
+            {{ i18nStore.t('playlists.customCollections') }}
           </div>
           <div class="cards-grid">
             <PlaylistCard
@@ -27,8 +27,8 @@
         </div>
         <div v-else>
           <BaseEmptyState
-            title="Плейлистов пока нет"
-            description="Создайте свою первую коллекцию, введя название и описание в форме слева."
+            :title="i18nStore.t('playlists.emptyTitle')"
+            :description="i18nStore.t('playlists.emptyDesc')"
           >
             <template #icon>
               <svg class="empty-folder-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -51,9 +51,11 @@ import { useRouter } from 'vue-router';
 import PlaylistForm from '../features/playlists/components/PlaylistForm.vue';
 import PlaylistCard from '../features/playlists/components/PlaylistCard.vue';
 import BaseEmptyState from '../shared/ui/BaseEmptyState.vue';
+import { useI18nStore } from '@/app/stores/i18nStore.ts';
 
 const router = useRouter();
 const playlistsStore = usePlaylistsStore();
+const i18nStore = useI18nStore();
 
 const handleCreatePlaylist = (data: { name: string; description: string }) => {
   playlistsStore.createPlaylist(data.name, data.description);
@@ -64,7 +66,7 @@ const handleExplorePlaylist = (id: string) => {
 };
 
 const handleDeletePlaylist = (id: string) => {
-  const c = confirm('Вы уверены, что хотите удалить этот плейлист?');
+  const c = confirm(i18nStore.t('playlists.deleteConfirm'));
   if (c) {
     playlistsStore.deletePlaylist(id);
   }

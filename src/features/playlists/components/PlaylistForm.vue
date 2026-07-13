@@ -5,20 +5,20 @@
         <FolderPlusIcon class="folder-svg" />
       </div>
       <div>
-        <h3 class="form-title">Создать плейлист</h3>
-        <p class="form-subtitle">НОВАЯ КОЛЛЕКЦИЯ</p>
+        <h3 class="form-title">{{ i18nStore.t('playlists.createNew') }}</h3>
+        <p class="form-subtitle">{{ i18nStore.t('playlists.newCollection') }}</p>
       </div>
     </div>
 
     <form @submit.prevent="handleSubmit" class="form-body">
       <div class="form-group">
         <label class="input-label">
-          Название плейлиста
+          {{ i18nStore.t('playlists.formDesc') }}
         </label>
         <input
           type="text"
           v-model="name"
-          placeholder="например, Осенний фокус для работы"
+          :placeholder="i18nStore.t('playlists.formDescPlaceholder')"
           required
           class="text-input"
         />
@@ -30,7 +30,7 @@
         </label>
         <textarea
           v-model="description"
-          placeholder="Для чего собрана эта коллекция..."
+          :placeholder="i18nStore.t('playlists.formDescPlaceholder')"
           rows="3"
           class="text-area"
         ></textarea>
@@ -42,7 +42,7 @@
         class="submit-btn"
       >
         <PlusIcon class="plus-icon" />
-        <span>Создать коллекцию</span>
+        <span>{{ i18nStore.t('playlists.formSubmit') }}</span>
       </button>
     </form>
   </div>
@@ -51,6 +51,10 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { FolderPlusIcon, PlusIcon } from 'lucide-vue-next';
+import { useI18nStore } from '../../../app/stores/i18nStore';
+
+const i18nStore = useI18nStore();
+
 const emit = defineEmits<{
   (e: 'create', data:{name: string; description: string}): void;
 }>();

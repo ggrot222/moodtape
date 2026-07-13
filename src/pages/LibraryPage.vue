@@ -3,14 +3,14 @@
     <div class="library-header">
       <div>
         <h2 class="library-title">
-          <span>Моя Библиотека</span>
+          <span>{{ i18nStore.t('library.title') }}</span>
         </h2>
         <p class="library-subtitle">
-          Просматривайте свои песни, оценивайте их и пишите личные отзывы для сохранения музыкальных воспоминаний.
+          {{ i18nStore.t('library.subtitle') }}
         </p>
       </div>
       <div class="total-badge">
-        Всего треков: <span class="badge-total-num">{{ libraryStore.tracks.length }}</span>
+        {{ i18nStore.t('library.totalTracks') }}<span class="badge-total-num">{{ libraryStore.tracks.length }}</span>
       </div>
     </div>
     <div v-if="libraryStore.tracks.length" class="filters-section">
@@ -22,10 +22,10 @@
     <div v-if="libraryStore.tracks.length">
       <div v-if="filteredTracks.length" class="tracks-list-container">
         <div class="table-header">
-          <span>Информация о треке</span>
+          <span>{{ i18nStore.t('library.trackInfo') }}</span>
           <div class="table-header-meta">
-            <span>Оценка и отзыв</span>
-            <span>Действия</span>
+            <span>{{ i18nStore.t('library.ratingReview') }}</span>
+            <span>{{ i18nStore.t('library.actions') }}</span>
           </div>
         </div>
         <LibraryTrackList
@@ -36,8 +36,8 @@
       </div>
       <div v-else class="empty-state-padding">
         <BaseEmptyState
-          title="Нет треков, соответствующих фильтрам"
-          description="Попробуйте сбросить фильтр жанра или настроения, чтобы найти нужные треки."
+          :title="i18nStore.t('library.noFilteredTracks')"
+          :description="i18nStore.t('library.noFilteredDesc')"
         >
           <template #icon>
             <svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -52,7 +52,7 @@
               @click="resetFilters"
               class="btn-reset"
             >
-              Сбросить фильтры
+              {{ i18nStore.t('library.resetFilters') }}
             </button>
           </template>
         </BaseEmptyState>
@@ -60,8 +60,8 @@
     </div>
     <div v-else class="empty-state-padding">
       <BaseEmptyState
-        title="Ваша музыкальная библиотека пуста"
-        description="Ищите любимые треки на Главной странице и добавляйте их в свой музыкальный дневник, чтобы оценивать и вести архив."
+        :title="i18nStore.t('library.emptyTitle')"
+        :description="i18nStore.t('library.emptyDesc')"
       >
         <template #icon>
           <svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -76,7 +76,7 @@
             @click="navigateToSearch"
             class="btn-search"
           >
-            Искать треки
+            {{ i18nStore.t('library.searchTracksBtn') }}
           </button>
         </template>
       </BaseEmptyState>
@@ -91,9 +91,11 @@ import { useLibraryStore } from '../app/stores/libraryStore';
 import LibraryFilters from '../features/library/components/LibraryFilters.vue';
 import LibraryTrackList from '../features/library/components/LibraryTrackList.vue';
 import BaseEmptyState from '../shared/ui/BaseEmptyState.vue';
+import { useI18nStore } from '@/app/stores/i18nStore.ts';
 
 const router = useRouter();
 const libraryStore = useLibraryStore();
+const i18nStore = useI18nStore();
 
 interface FilterType {
   genre: string;

@@ -3,7 +3,7 @@
     <div class="stats-header">
       <h2 class="stats-title">Статистика</h2>
       <p class="stats-subtitle">
-        Личная аналитика и общая статистика вашего музыкального дневника.
+        {{ i18nStore.t('stats.subtitle') }}
       </p>
     </div>
 
@@ -14,7 +14,7 @@
         </div>
         <div>
           <div class="widget-value">{{ totalTracksCount }}</div>
-          <div class="widget-label">Треков сохранено</div>
+          <div class="widget-label">{{ i18nStore.t('stats.savedTracks') }}</div>
         </div>
       </div>
 
@@ -24,7 +24,7 @@
         </div>
         <div>
           <div class="widget-value">{{ totalPlaylistsCount }}</div>
-          <div class="widget-label">Плейлистов создано</div>
+          <div class="widget-label">{{ i18nStore.t('stats.playlistsCreated') }}</div>
         </div>
       </div>
 
@@ -34,7 +34,7 @@
         </div>
         <div>
           <div class="widget-value">{{ averageRating }}</div>
-          <div class="widget-label">Средний рейтинг</div>
+          <div class="widget-label">{{ i18nStore.t('stats.avgRating') }}</div>
         </div>
       </div>
     </div>
@@ -43,7 +43,7 @@
       <div class="bento-card">
         <div class="bento-header">
           <TrophyIcon class="trophy-svg" />
-          <h3 class="bento-title">Популярные исполнители</h3>
+          <h3 class="bento-title">{{ i18nStore.t('stats.popularArtists') }}</h3>
         </div>
 
         <div v-if="topArtists.length" class="leaderboard-stack">
@@ -66,14 +66,14 @@
         </div>
 
         <div v-else class="empty-stats-fallback">
-          Нет данных для анализа исполнителей.
+          {{ i18nStore.t('stats.noArtistData') }}
         </div>
       </div>
 
       <div class="bento-card">
         <div class="bento-header">
           <LaughIcon class="moods-svg" />
-          <h3 class="bento-title">Распределение по настроению</h3>
+          <h3 class="bento-title">{{ i18nStore.t('stats.moodDistribution') }}</h3>
         </div>
 
         <div class="mood-breakdown-box">
@@ -107,9 +107,9 @@
           <CompassIcon class="compass-svg" />
         </div>
         <div>
-          <h4 class="banner-title">Хотите открыть новые горизонты?</h4>
+          <h4 class="banner-title">{{ i18nStore.t('stats.bannerTitle') }}</h4>
           <p class="banner-desc">
-            Изучайте новые жанры и любимые композиции, чтобы дополнить свой музыкальный дневник.
+            {{ i18nStore.t('stats.bannerDesc') }}
           </p>
         </div>
       </div>
@@ -118,7 +118,7 @@
         @click="navigateToHome"
         class="btn-explore"
       >
-        Искать треки
+        {{ i18nStore.t('stats.searchTracks') }}
       </button>
     </div>
   </div>
@@ -128,6 +128,7 @@
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useLibraryStore } from '../app/stores/libraryStore';
+import { useI18nStore } from '@/app/stores/i18nStore';
 import { usePlaylistsStore } from '../app/stores/playlistsStore';
 import type { TrackMood } from '../entities/track/types/track.types';
 import {
@@ -142,6 +143,7 @@ import {
 const router = useRouter();
 const libraryStore = useLibraryStore();
 const playlistsStore = usePlaylistsStore();
+const i18nStore = useI18nStore();
 
 const totalTracksCount = computed(() => {
   return libraryStore.tracks.length;
@@ -152,6 +154,9 @@ const totalPlaylistsCount = computed(() => {
 });
 
 const formatTrackWord = (count: number) => {
+  if (i18nStore.currentLocale === 'en') {
+    return count === 1 ? 'track' : 'tracks';
+  }
   const mod10 = count % 10;
   const mod100 = count % 100;
   if (mod100 >= 11 && mod100 <= 19) {
@@ -208,11 +213,11 @@ const moodStats = computed(() => {
   });
 
   const moodSpecs: { name: TrackMood; label: string; icon: string }[] = [
-    { name: 'Focus', label: 'Фокус', icon: '💜' },
-    { name: 'Energy', label: 'Энергия', icon: '⚡' },
-    { name: 'Chill', label: 'Чилл', icon: '🌊' },
-    { name: 'Sad', label: 'Грусть', icon: '🌧️' },
-    { name: 'Happy', label: 'Радость', icon: '😊' }
+    { name: 'Focus', label: i18nStore.t('mood.Focus'), icon: '' },
+    { name: 'Energy', label: i18nStore.t('mood.Energy'), icon: '' },
+    { name: 'Chill', label: i18nStore.t('mood.Chill'), icon: '' },
+    { name: 'Sad', label: i18nStore.t('mood.Sad'), icon: '' },
+    { name: 'Happy', label: i18nStore.t('mood.Happy'), icon: '' }
   ];
 
   const totalWithMoods = Object.values(counts).reduce((acc, c) => acc + c, 0);
